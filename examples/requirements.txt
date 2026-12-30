@@ -1,0 +1,11 @@
+# Fictional sample list. Replace it with your institution's own requirements.
+# One per line. Add other wordings after | separated by commas.
+Learning outcomes | course objectives, by the end of this course
+Assessment weighting | grading breakdown, how you are graded
+Late submission policy | late work
+Academic integrity | plagiarism, cheating
+Accessibility and disability support | accommodations
+Instructor contact details | email, office hours
+Weekly schedule | course calendar
+Required reading | textbook, set text
+Attendance policy | attendance

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The only address this page may contact is Ollama on your own computer. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:11434; base-uri 'none'; form-action 'none'">
+  <title>SyllabusAudit: check a syllabus against your requirements</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>SyllabusAudit</h1>
+    <p class="lead">Check a syllabus against your own list of requirements, and see the passage behind every answer.</p>
+    <p class="private">Works offline. Your text is not uploaded or saved.</p>
+
+    <label for="requirements">Requirements, one per line (add other wordings after |, separated by commas)</label>
+    <textarea id="requirements" rows="8"></textarea>
+    <p class="file"><label for="requirements-file">Or open a requirements text file</label> <input id="requirements-file" type="file" accept=".txt,.md,text/plain"></p>
+
+    <label for="syllabus">Syllabus text (keep headings and blank lines between sections)</label>
+    <textarea id="syllabus" rows="12"></textarea>
+    <p class="file"><label for="syllabus-file">Or open a syllabus text file (.txt or .md)</label> <input id="syllabus-file" type="file" accept=".txt,.md,text/plain"></p>
+
+    <p><button id="check" type="button">Check syllabus</button> <button id="example" type="button" class="plain">Try an example</button></p>
+    <p id="status" role="status"></p>
+
+    <section id="report" hidden>
+      <h2>Results</h2>
+      <p id="summary"></p>
+      <p>"Found" means the words are there, not that the requirement is met. Read each passage and record your own decision.</p>
+      <ol id="results"></ol>
+
+      <p><button id="csv" type="button">Download report (CSV)</button> <button id="print" type="button" class="plain">Print</button></p>
+
+      <details>
+        <summary>Optional: second opinion from a local AI model</summary>
+        <p>A model on your computer looks for requirements that may be worded differently. Needs <a href="https://ollama.com" rel="noreferrer">Ollama</a>. See the README.</p>
+        <p><button id="connect" type="button">Find my models</button></p>
+        <p><label for="model">Text model</label> <select id="model" disabled></select></p>
+        <p><button id="ask" type="button" disabled>Ask about items that were not a phrase match</button> <button id="stop" type="button" class="plain" disabled>Stop</button></p>
+        <p id="ai-status" role="status"></p>
+      </details>
+    </section>
+
+    <p class="note">SyllabusAudit helps a reviewer. It does not approve a syllabus or show that it meets any standard. A person makes every finding.</p>
+    <noscript><p>SyllabusAudit needs JavaScript to work.</p></noscript>
+  </main>
+  <script src="audit.js"></script>
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
